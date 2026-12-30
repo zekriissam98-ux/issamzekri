@@ -17,6 +17,10 @@ output/*
 data/*
 !data/.gitkeep
 
+# Downloaded Openverse music (licenses saved alongside; regenerated on demand)
+assets/music/*
+!assets/music/.gitkeep
+
 # OS
 .DS_Store
 Thumbs.db

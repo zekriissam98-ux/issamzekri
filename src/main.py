@@ -148,7 +148,8 @@ def produce_one_mode(item: dict[str, Any], config: dict[str, Any], mode: str) ->
     make_thumbnail(script_data.get("title", item.get("title", "")), thumb_path, config, category=item.get("category", "gaming"))
 
     # metadata
-    meta = build_metadata(item, script_data, config)
+    meta = build_metadata(item, script_data, config, credits=(video_result.get("audio") or {}).get("credits"))
+    save_json(run_dir / "audio.json", video_result.get("audio") or {})
     save_json(run_dir / "metadata.json", meta)
     (run_dir / "description.txt").write_text(meta["description"], encoding="utf-8")
     (run_dir / "title.txt").write_text(meta["youtube_title"], encoding="utf-8")

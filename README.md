@@ -89,6 +89,13 @@ $py = "C:\Users\AFRICA GAMING\AppData\Local\Programs\Python\Python312\python.exe
 - إذا مصدر رجّع 403/تعطل، عطّله أو بدّله (المشروع يتجاوز المصدر الفاشل ولا ينهار).
 - لا تضف مصادر إشاعات كمصدر موثوق.
 
+### 3) الصوت (المؤثرات والموسيقى)
+- **المؤثرات (SFX)**: من earshot (مجاني للاستخدام التجاري بلا نسبة). مولّدة مسبقاً في `assets/sfx/film/` (17 صوت: whoosh / hit / pop / success ...). لإعادة توليدها:
+  `python -m earshot make --set film -o assets/sfx/film`
+  التوزيع في `config/config.yaml` تحت `audio.sfx` (hook → whoosh، title → hit، كل نقطة → pop، الاشتراك → success).
+- **الموسيقى**: من Openverse (`https://api.openverse.org/v1/audio/`) — مجانية لكن **كل مقطع له رخصته**. الكود يقبل فقط الرخص الآمنة تجارياً: `cc0`, `by`, `by-sa` (يرفض NC/ND)، ويحفظ الرخصة في `*.license.json` مع الملف، ويضيف سطر النسبة تلقائياً في وصف الفيديو. إن فشل التحميل يكمل الفيديو بالصوت والمؤثرات فقط.
+- للتحكم: `audio.sfx.enabled` و `audio.music.enabled` (أو غيّر `audio.music.query`) في `config/config.yaml`.
+
 ## ربط YouTube (يتطلب تدخل منك)
 
 النشر **لا يعمل** تلقائياً. هذا مقصود. لتفعيله لاحقاً:

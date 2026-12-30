@@ -204,11 +204,47 @@ def build_video(
 
     # distribute durations
     per = duration / len(slide_texts)
+    roles = ["hook", "title"] + ["point"] * len(points[:3]) + ["subscribe"]
     slide_files = []
     for i, txt in enumerate(slide_texts):
         sp = slides_dir / f"slide_{i:02d}.png"
         make_slide(txt, sp, config, title="HARD GAMING AI", subtitle=clamp(title, 55), size=(w, h))
         slide_files.append((sp, per))
+
+    # audio layer: earshot SFX on slide transitions + optional Openverse CC music
+    mix_audio_path = audio_path
+    audio_info: dict[str, Any] = {"sfx": [], "music": None, "credits": []}
+    audio_cfg = config.get("audio", {}) or {}
+    sfx_cfg = audio_cfg.get("sfx", {}) or {}
+    music_cfg = audio_cfg.get("music", {}) or {}
+    if sfx_cfg.get("enabled") or music_cfg.get("enabled"):
+        try:
+            from .audio_mix import build_mix, fetch_music, plan_sfx
+
+            events: list[dict[str, Any]] = []
+            if sfx_cfg.get("enabled"):
+                sfx_dir = Path(sfx_cfg.get("dir", "assets/sfx/film"))
+                if not sfx_dir.is_absolute():
+                    sfx_dir = ROOT / sfx_dir
+                events = plan_sfx(roles, per, sfx_dir, sfx_cfg)
+            music = None
+            if music_cfg.get("enabled"):
+                try:
+                    music = fetch_music(
+                        query=music_cfg.get("query", "energetic electronic gaming"),
+                        cache_dir=music_cfg.get("cache_dir", "assets/music"),
+                        licenses=music_cfg.get("licenses", ["cc0", "by", "by-sa"]),
+                        min_duration_ms=int(float(music_cfg.get("min_duration_seconds", 20)) * 1000),
+                    )
+                except Exception as e:
+                    log.warning("Music fetch failed (%s); continuing without music.", e)
+            if events or music:
+                mixed = out_path.parent / "mixed_audio.wav"
+                audio_info = build_mix(audio_path, mixed, duration, events, music, audio_cfg)
+                mix_audio_path = mixed
+        except Exception as e:
+            log.warning("Audio mix failed (%s); muxing voice only.", e)
+            mix_audio_path = audio_path
 
     # make concat file
     concat_file = out_path.parent / "slides_concat.txt"
@@ -243,12 +279,11 @@ def build_video(
         vf = f"subtitles='{sub}'"
         sub_filter_ok = True
 
-    mux_args = ["-i", str(temp_video), "-i", str(audio_path)]
     if vf and sub_filter_ok:
         # attempt with subtitles filter; if it fails we fallback
         try:
             _ffmpeg([
-                "-i", str(temp_video), "-i", str(audio_path),
+                "-i", str(temp_video), "-i", str(mix_audio_path),
                 "-vf", vf,
                 "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
                 "-c:a", "aac", "-b:a", "160k",
@@ -258,7 +293,7 @@ def build_video(
         except Exception as e:
             log.warning("Subtitle burn-in failed (%s). Exporting without burned subs.", e)
             _ffmpeg([
-                "-i", str(temp_video), "-i", str(audio_path),
+                "-i", str(temp_video), "-i", str(mix_audio_path),
                 "-c:v", "copy",
                 "-c:a", "aac", "-b:a", "160k",
                 "-shortest", "-movflags", "+faststart",
@@ -266,7 +301,7 @@ def build_video(
             ])
     else:
         _ffmpeg([
-            "-i", str(temp_video), "-i", str(audio_path),
+            "-i", str(temp_video), "-i", str(mix_audio_path),
             "-c:v", "copy",
             "-c:a", "aac", "-b:a", "160k",
             "-shortest", "-movflags", "+faststart",
@@ -285,4 +320,5 @@ def build_video(
         "width": w,
         "height": h,
         "slides": len(slide_files),
+        "audio": audio_info,
     }

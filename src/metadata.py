@@ -6,7 +6,12 @@ from .utils import clamp
 log = logging.getLogger(__name__)
 
 
-def build_metadata(item: dict[str, Any], script_data: dict[str, Any], config: dict[str, Any]) -> dict[str, Any]:
+def build_metadata(
+    item: dict[str, Any],
+    script_data: dict[str, Any],
+    config: dict[str, Any],
+    credits: list[str] | None = None,
+) -> dict[str, Any]:
     title = script_data.get("title") or item.get("title") or "خبر قيمنق جديد"
     category = item.get("category", "gaming")
 
@@ -14,7 +19,7 @@ def build_metadata(item: dict[str, Any], script_data: dict[str, Any], config: di
     yt_title = clamp(f"{title} | HARD GAMING AI", 100)
 
     hashtags = _hashtags_for(category)
-    description = _build_description(item, script_data, hashtags)
+    description = _build_description(item, script_data, hashtags, credits=credits)
 
     tags = _tags_for(category, title)
 
@@ -51,7 +56,12 @@ def _tags_for(category: str, title: str) -> list[str]:
     return list(dict.fromkeys(common + cat_tags.get(category, []) + words))[:25]
 
 
-def _build_description(item: dict, script_data: dict, hashtags: list[str]) -> str:
+def _build_description(
+    item: dict,
+    script_data: dict,
+    hashtags: list[str],
+    credits: list[str] | None = None,
+) -> str:
     source_name = item.get("source_name") or "المصدر"
     source_url = item.get("url") or ""
     summary = clamp(item.get("summary") or script_data.get("title") or "", 400)
@@ -66,7 +76,8 @@ def _build_description(item: dict, script_data: dict, hashtags: list[str]) -> st
         f"🔗 {source_url}",
         "",
         "⚠️ ننقل الأخبار من مصادر موثوقة. إذا فيه تحديث رسمي جديد بننشره لكم.",
-        "",
-        " ".join(hashtags),
     ]
+    if credits:
+        lines += ["", "🎵 الموسيقى / Credits:"] + list(credits)
+    lines += ["", " ".join(hashtags)]
     return "\n".join(lines).strip()

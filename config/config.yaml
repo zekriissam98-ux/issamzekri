@@ -46,6 +46,30 @@ subtitles:
   format: "srt"          # srt or ass
   burn_in: true          # burn subtitles into video for Shorts
 
+audio:
+  # SFX from the earshot film kit (free, commercial use, no credit needed)
+  # Regenerate with: python -m earshot make --set film -o assets/sfx/film
+  sfx:
+    enabled: true
+    dir: "assets/sfx/film"
+    target_lufs: -20      # all effects levelled to the same perceived loudness
+    events:               # slide role -> sound name from manifest.json ("" = silent)
+      hook: "whoosh"
+      title: "hit"
+      point: "pop"
+      subscribe: "success"
+  # Background music from Openverse (https://api.openverse.org/v1/audio/).
+  # Only commercial-safe licenses allowed: cc0, by, by-sa. NC/ND are refused.
+  # BY / BY-SA require the attribution that is auto-added to the description.
+  music:
+    enabled: true
+    query: "energetic electronic gaming"
+    licenses: ["cc0", "by", "by-sa"]
+    volume_db: -24        # sits under the voice; ducked further while voice speaks
+    duck: true
+    min_duration_seconds: 20
+    cache_dir: "assets/music"
+
 thumbnail:
   width: 1280
   height: 720
