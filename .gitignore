@@ -21,6 +21,10 @@ data/*
 assets/music/*
 !assets/music/.gitkeep
 
+# Your own voice recordings (keep the folder)
+input/voice*
+!input/.gitkeep
+
 # OS
 .DS_Store
 Thumbs.db

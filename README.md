@@ -96,6 +96,13 @@ $py = "C:\Users\AFRICA GAMING\AppData\Local\Programs\Python\Python312\python.exe
 - **الموسيقى**: من Openverse (`https://api.openverse.org/v1/audio/`) — مجانية لكن **كل مقطع له رخصته**. الكود يقبل فقط الرخص الآمنة تجارياً: `cc0`, `by`, `by-sa` (يرفض NC/ND)، ويحفظ الرخصة في `*.license.json` مع الملف، ويضيف سطر النسبة تلقائياً في وصف الفيديو. إن فشل التحميل يكمل الفيديو بالصوت والمؤثرات فقط.
 - للتحكم: `audio.sfx.enabled` و `audio.music.enabled` (أو غيّر `audio.music.query`) في `config/config.yaml`.
 
+### 4) تستعمل صوتك الخاص (بلا TTS)
+1. افتح `input/script.txt` وسجّل النص بصوتك (wav/mp3/m4a، بلا موسيقى خلفية).
+2. حط الملف فـ `input/voice.wav`.
+3. شغّل: `python scripts/use_my_voice.py`
+   يصاوب `output/<وقت>_own_voice_<عنوان>/video.mp4` مع الترجمة (توقيت تقديري على طول الصوت) + المؤثرات + الموسيقى، **بلا رفع**.
+4. باش تبدّل النص: عدّل `input/script.json` (سطر `script` = الكلام المنطوق، `sections` = اللي كيبان فـ السلايدات).
+
 ## ربط YouTube (يتطلب تدخل منك)
 
 النشر **لا يعمل** تلقائياً. هذا مقصود. لتفعيله لاحقاً:

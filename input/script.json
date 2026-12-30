@@ -1,0 +1,22 @@
+{
+  "mode": "short",
+  "dialect": "saudi_white",
+  "category": "gaming",
+  "title": "Steam slop is a problem, but stricter Valve curation is a fraught solution",
+  "script": "يا هلا والله يا قيمنق! خبر اليوم من ستيم، وأكيد كثير منكم حسّ فيه.\nستيم صار فيه مشكلة اسمها «السلوب»، وفالڤ تدور على حل لها.\nهالسنة نزل على ستيم أكثر من 35 ألف لعبة، رقم كبير جداً بصراحة.\nالمشكلة إن أغلب اللاعبين ما جربوا إلا كم لعبة، والباقي يضيع وسط هالزحمة.\nموقع PC Gamer يقول إن تشديد فالڤ للرقابة حل، بس حل محفوف بالمخاطر.\nوش رأيكم؟ تبون فالڤ تشدد ولا تخلون المجال مفتوح؟ اكتبوا لنا بالتعليقات، ولا تنسون اللايك والاشتراك في HARD GAMING AI.\nالمصدر: PC Gamer.",
+  "sections": {
+    "hook": "يا هلا والله يا قيمنق! خبر اليوم من ستيم",
+    "title": "Steam slop is a problem, but stricter Valve curation is a fraught solution",
+    "points": [
+      "أكثر من 35 ألف لعبة نزلت على ستيم هالسنة!",
+      "أغلب اللاعبين جربوا كم لعبة بس!",
+      "تشديد فالڤ للرقابة: حل محفوف بالمخاطر"
+    ],
+    "source": "المصدر: PC Gamer.",
+    "cta": "وش رأيكم؟ تبون فالڤ تشدد ولا تخلون المجال مفتوح؟"
+  },
+  "word_count": 87,
+  "estimated_seconds": 38,
+  "source_url": "https://www.pcgamer.com/games/over-35-000-games-released-on-steam-this-year-but-most-people-only-played-a-few-where-do-we-go-from-here/",
+  "source_name": "PCGamer"
+}
