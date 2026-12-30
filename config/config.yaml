@@ -1,0 +1,69 @@
+project:
+  name: "HARD GAMING AI"
+  language: "ar"
+  dialect: "saudi_white"   # لهجة سعودية بيضاء مفهومة للعرب
+  timezone: "Asia/Riyadh"
+
+content:
+  # categories to cover
+  categories: ["fortnite", "anime", "gaming"]
+  # how many topics to pick per run
+  max_topics_per_run: 1
+  # produce "short" (<=60s), "long" (3-8 min), or "both"
+  video_mode: "short"
+  # minimum confidence to use a topic (0-1). Rumors/low-confidence are skipped.
+  min_confidence: 0.6
+  # require at least one trusted/official source
+  require_trusted_source: true
+
+script:
+  # template = free/offline, no API. ollama/openai_compatible = optional if you configure them.
+  provider: "template"
+  target_shorts_seconds: 45
+  target_long_seconds: 240
+
+tts:
+  provider: "edge-tts"   # free, requires internet; subject to service availability/limits
+  # Arabic Saudi voices (natural). You can change to any edge-tts voice.
+  voice_male: "ar-SA-HamedNeural"
+  voice_female: "ar-SA-ZariyahNeural"
+  voice: "ar-SA-HamedNeural"
+  rate: "+0%"
+  volume: "+0%"
+
+video:
+  width: 1080
+  height: 1920          # Shorts vertical by default
+  fps: 30
+  background_color: "#0B0F1A"
+  accent_color: "#7CFF00"
+  font_path: ""          # optional: path to an Arabic .ttf font; auto-detected if empty
+  use_pexels_images: false  # true only if you set PEXELS_API_KEY (free key, limits apply)
+  max_images: 4
+
+subtitles:
+  enabled: true
+  format: "srt"          # srt or ass
+  burn_in: true          # burn subtitles into video for Shorts
+
+thumbnail:
+  width: 1280
+  height: 720
+  brand_text: "HARD GAMING AI"
+
+youtube:
+  enabled: false         # keep false until you test and approve
+  privacy_status: "private"  # private|unlisted|public
+  require_manual_approval: true
+  # The pipeline will NEVER publish unless enabled=true AND approved in data/approval.json
+  category_id: "20"      # Gaming
+
+analytics:
+  enabled: false         # needs YouTube OAuth
+  lookback_days: 7
+
+safety:
+  dry_run: true          # when true: generate everything but DO NOT upload
+  block_unconfirmed: true
+  allowed_source_tiers: ["official", "trusted"]
+  max_videos_per_run: 1

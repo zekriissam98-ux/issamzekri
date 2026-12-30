@@ -1,0 +1,52 @@
+# News sources (RSS). Free/public feeds. Availability and terms may change.
+# tier: official = primary source; trusted = reputable media; community = use with caution (disabled by default)
+
+sources:
+  - name: "Fortnite Official Blog"
+    category: "fortnite"
+    tier: "official"
+    type: "rss"
+    url: "https://www.fortnite.com/news/rss"
+    enabled: true
+
+  - name: "Epic Games Newsroom"
+    category: "gaming"
+    tier: "official"
+    type: "rss"
+    url: "https://store.epicgames.com/en-US/news/rss"
+    enabled: true
+
+  - name: "Anime News Network"
+    category: "anime"
+    tier: "trusted"
+    type: "rss"
+    url: "https://www.animenewsnetwork.com/all/rss.xml"
+    enabled: true
+
+  - name: "Crunchyroll News RSS"
+    category: "anime"
+    tier: "trusted"
+    type: "rss"
+    url: "https://feeds.feedburner.com/crunchyroll/rss/news"
+    enabled: true
+
+  - name: "IGN All"
+    category: "gaming"
+    tier: "trusted"
+    type: "rss"
+    url: "https://feeds.feedburner.com/ign/all"
+    enabled: true
+
+  - name: "GameSpot News"
+    category: "gaming"
+    tier: "trusted"
+    type: "rss"
+    url: "https://www.gamespot.com/feeds/news/"
+    enabled: true
+
+  - name: "PCGamer"
+    category: "gaming"
+    tier: "trusted"
+    type: "rss"
+    url: "https://www.pcgamer.com/rss/"
+    enabled: true
