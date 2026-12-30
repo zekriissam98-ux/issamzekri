@@ -1,4 +1,4 @@
-"""Generate HARD GAMING AI channel branding locally (no paid tools).
+"""Generate LEVI (ليفاي) channel branding locally (no paid tools).
 
 Outputs (in assets/brand/):
   logo.png               1024x1024  channel logo / emblem
@@ -30,7 +30,8 @@ ACCENT_SOFT = (96, 200, 20)
 WHITE = (255, 255, 255)
 MUTED = (158, 168, 186)
 
-BRAND = "HARD GAMING AI"
+BRAND = "LEVI"
+BRAND_AR = "ليفاي"
 TAGLINE_AR = "أخبار فورتنايت والأنمي والقيمنق"
 SUBLINE_AR = "أخبار سريعة • لهجة سعودية • كل جديد أول بأول"
 
@@ -177,41 +178,22 @@ def _emblem(size: int) -> Image.Image:
         d.ellipse([(px - 0.022 * S, py - 0.022 * S), (px + 0.022 * S, py + 0.022 * S)],
                   fill=WHITE + (255,))
 
-    # H monogram (forward-slanted)
-    skew = 0.045 * S
-    top, bot = 0.315 * S, 0.690 * S
-    lw_bar = 0.098 * S
-    # left pillar (white)
-    left_x0 = 0.352 * S
+    # L monogram (forward-slanted): white stem + green foot
+    skew = 0.040 * S
+    top, bot = 0.335 * S, 0.690 * S
+    stem_x0 = 0.385 * S
+    stem_w = 0.105 * S
     d.polygon(_skew_points([
-        (left_x0, top), (left_x0 + lw_bar, top),
-        (left_x0 + lw_bar, bot), (left_x0, bot),
+        (stem_x0, top), (stem_x0 + stem_w, top),
+        (stem_x0 + stem_w, bot), (stem_x0, bot),
     ], skew), fill=WHITE + (255,))
-    # right pillar (green)
-    right_x0 = 0.552 * S
+    foot_top, foot_bot = 0.600 * S, 0.690 * S
     d.polygon(_skew_points([
-        (right_x0, top), (right_x0 + lw_bar, top),
-        (right_x0 + lw_bar, bot), (right_x0, bot),
+        (stem_x0, foot_top), (stem_x0 + 0.245 * S, foot_top),
+        (stem_x0 + 0.245 * S, foot_bot), (stem_x0, foot_bot),
     ], skew), fill=ACCENT + (255,))
-    # crossbar (white)
-    cb_top, cb_bot = 0.452 * S, 0.552 * S
-    d.polygon(_skew_points([
-        (left_x0, cb_top), (right_x0 + lw_bar, cb_top),
-        (right_x0 + lw_bar, cb_bot), (left_x0, cb_bot),
-    ], skew), fill=WHITE + (255,))
 
-    # lightning bolt slicing diagonally over the crossbar (accent with dark keyline)
-    bolt = [
-        (0.640 * S, 0.205 * S),
-        (0.505 * S, 0.445 * S),
-        (0.590 * S, 0.445 * S),
-        (0.485 * S, 0.615 * S),
-        (0.400 * S, 0.795 * S),
-        (0.545 * S, 0.545 * S),
-        (0.460 * S, 0.545 * S),
-        (0.575 * S, 0.360 * S),
-    ]
-    # Actually build a classic 7-point bolt:
+    # lightning bolt (white core, green edge, dark keyline) bursting from the L
     bolt = [
         (0.600 * S, 0.170 * S),
         (0.455 * S, 0.480 * S),
@@ -374,33 +356,36 @@ def make_banner(w: int = 2560, h: int = 1440) -> Image.Image:
     tx = emb_x + emb_size + 46
     draw = ImageDraw.Draw(img)
 
-    # brand: HARD GAMING (white) + AI (accent)
-    f_brand = _font(FONT_DISPLAY, 132)
-    brand_y = cy - 108
-    p1, p2 = "HARD GAMING ", "AI"
+    # brand: LEVI (white) + ليفاي (accent)
+    f_brand = _font(FONT_DISPLAY, 172)
+    brand_y = cy - 82
+    p1, p2 = BRAND, _ar(BRAND_AR)
     w1 = draw.textlength(p1, font=f_brand)
-    w2 = draw.textlength(p2, font=f_brand)
-    total = w1 + w2
+    f_brand_ar = _font(FONT_AR_BOLD, 84)
+    w2 = draw.textlength(p2, font=f_brand_ar)
+    gap = 28
+    total = w1 + gap + w2
     # fit inside safe area if too wide
     if tx + total > sx0 + safe_w - 30:
         scale = (sx0 + safe_w - 30 - tx) / total
-        f_brand = _font(FONT_DISPLAY, int(132 * scale))
+        f_brand = _font(FONT_DISPLAY, int(172 * scale))
+        f_brand_ar = _font(FONT_AR_BOLD, int(84 * scale))
         w1 = draw.textlength(p1, font=f_brand)
-        w2 = draw.textlength(p2, font=f_brand)
+        w2 = draw.textlength(p2, font=f_brand_ar)
     draw.text((tx, brand_y), p1, font=f_brand, fill=WHITE, anchor="lm")
-    draw.text((tx + w1, brand_y), p2, font=f_brand, fill=ACCENT, anchor="lm")
+    draw.text((tx + w1 + gap, brand_y - 4), p2, font=f_brand_ar, fill=ACCENT, anchor="lm")
 
     # accent underline
-    line_y = brand_y + 74
-    draw.rectangle([(tx + 4, line_y), (tx + 4 + min(w1 + w2, 620), line_y + 8)], fill=ACCENT)
+    line_y = brand_y + 82
+    draw.rectangle([(tx + 4, line_y), (tx + 4 + min(w1 + gap + w2, 680), line_y + 8)], fill=ACCENT)
 
     # Arabic tagline
-    f_tag = _font(FONT_AR_BOLD, 58)
-    draw.text((tx + 2, cy + 34), _ar(TAGLINE_AR), font=f_tag, fill=ACCENT, anchor="lm")
+    f_tag = _font(FONT_AR_BOLD, 52)
+    draw.text((tx + 2, cy + 40), _ar(TAGLINE_AR), font=f_tag, fill=(232, 236, 244), anchor="lm")
 
     # sub line
-    f_sub = _font(FONT_AR_REG, 34)
-    draw.text((tx + 2, cy + 118), _ar(SUBLINE_AR), font=f_sub, fill=MUTED, anchor="lm")
+    f_sub = _font(FONT_AR_REG, 32)
+    draw.text((tx + 2, cy + 120), _ar(SUBLINE_AR), font=f_sub, fill=MUTED, anchor="lm")
 
     # bottom/footer outside safe area (visible on desktop/TV): subtle stripes
     footer = Image.new("RGBA", (w, h), (0, 0, 0, 0))
