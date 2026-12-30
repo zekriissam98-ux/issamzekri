@@ -7,7 +7,7 @@ venv/
 
 # Env / secrets
 .env
-config/client_secret.json
+config/client_secret*.json
 config/token.json
 config/youtube_token.json
 
